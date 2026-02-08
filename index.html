@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine, Palak 💕</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --pink: #ff5fa2;
+    --pink-light: #ffdde1;
+    --pink-dark: #ee9ca7;
+    --purple: #5a2d82;
+    --purple-light: #a855f7;
+    --white: #ffffff;
+    --shadow: rgba(0, 0, 0, 0.15);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+  }
+
+  body {
+    font-family: 'Segoe UI', 'Arial Rounded MT Bold', 'Arial', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--pink-light) 0%, #ffafbd 100%);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+  }
+
+  /* Floating hearts background */
+  .hearts-bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 20px;
+    color: rgba(255, 95, 162, 0.2);
+    animation: float 15s infinite linear;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(100vh) rotate(0deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.7;
+    }
+    90% {
+      opacity: 0.7;
+    }
+    100% {
+      transform: translateY(-100px) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* Loader */
+  #loader {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 24px;
+    text-align: center;
+    z-index: 1000;
+    transition: opacity 1s;
+  }
+
+  .loader-text {
+    margin-top: 20px;
+    font-weight: 600;
+  }
+
+  .heartbeat {
+    font-size: 60px;
+    animation: heartbeat 1.2s infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  /* Main Card */
+  .card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 35px 25px;
+    border-radius: 28px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 1;
+    display: none;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    overflow: hidden;
+  }
+
+  /* Card decorative elements */
+  .card::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--purple-light) 100%);
+    border-radius: 50%;
+    top: -75px;
+    right: -75px;
+    z-index: -1;
+    opacity: 0.1;
+  }
+
+  .card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, var(--purple-light) 0%, var(--pink) 100%);
+    border-radius: 50%;
+    bottom: -50px;
+    left: -50px;
+    z-index: -1;
+    opacity: 0.1;
+  }
+
+  h1 {
+    font-size: 26px;
+    color: var(--purple);
+    margin-bottom: 25px;
+    line-height: 1.4;
+    font-weight: 700;
+  }
+
+  .name {
+    color: var(--pink);
+    font-weight: 800;
+    display: inline-block;
+    position: relative;
+  }
+
+  .name::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--pink), transparent);
+    bottom: -5px;
+    left: 0;
+  }
+
+  /* Button Container */
+  .buttons {
+    position: relative;
+    height: 180px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Buttons */
+  button {
+    width: 180px;
+    padding: 16px 25px;
+    border: none;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 8px 20px var(--shadow);
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Yes Button */
+  #yes {
+    background: linear-gradient(135deg, var(--pink) 0%, #ff2e8b 100%);
+    color: white;
+    margin-bottom: 20px;
+  }
+
+  #yes:hover, #yes:active {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(255, 95, 162, 0.4);
+  }
+
+  /* No Button */
+  #no {
+    background: linear-gradient(135deg, #f2f2f2 0%, #e0e0e0 100%);
+    color: #666;
+    position: relative;
+    transition: all 0.2s ease;
+  }
+
+  #no:hover, #no:active {
+    transform: translateY(-3px);
+  }
+
+  /* No Button Container */
+  .no-button-container {
+    position: relative;
+    margin-top: 10px;
+  }
+
+  /* No Button Text */
+  #no-text {
+    position: absolute;
+    font-size: 16px;
+    color: var(--pink);
+    font-weight: 600;
+    text-align: center;
+    width: 200px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    z-index: 1;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 60px;
+    display: none;
+    border: 2px solid var(--pink);
+  }
+
+  /* Hug GIF Section */
+  #hug {
+    display: none;
+    margin-top: 20px;
+    animation: fadeIn 1s;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  #hug h2 {
+    color: var(--pink);
+    font-size: 28px;
+    margin-bottom: 20px;
+    font-weight: 800;
+  }
+
+  #hug img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    border: 5px solid white;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 480px) {
+    h1 {
+      font-size: 22px;
+    }
+    
+    button {
+      width: 160px;
+      padding: 14px 20px;
+      font-size: 16px;
+    }
+    
+    .card {
+      padding: 30px 20px;
+      border-radius: 24px;
+    }
+    
+    #hug h2 {
+      font-size: 24px;
+    }
+    
+    #no-text {
+      width: 180px;
+      font-size: 15px;
+      top: 65px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    h1 {
+      font-size: 20px;
+    }
+    
+    button {
+      width: 140px;
+      padding: 12px 18px;
+    }
+    
+    #no-text {
+      width: 160px;
+      top: 70px;
+    }
+  }
+
+  /* Celebration effect */
+  .celebration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+    display: none;
+  }
+
+  .confetti {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: var(--pink);
+    top: -20px;
+    animation: confetti-fall 5s linear forwards;
+  }
+
+  .confetti:nth-child(2n) {
+    background: var(--purple-light);
+  }
+
+  .confetti:nth-child(3n) {
+    background: #ffeb3b;
+  }
+
+  @keyframes confetti-fall {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+
+  /* Sad heart animation */
+  .sad-heart {
+    position: absolute;
+    font-size: 25px;
+    color: #ff4f91;
+    animation: sadFall 2s linear forwards;
+    z-index: 100;
+    pointer-events: none;
+  }
+
+  @keyframes sadFall {
+    0% {
+      transform: translateY(0) scale(1) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100px) scale(0.5) rotate(45deg);
+      opacity: 0;
+    }
+  }
+
+  /* Pulsing effect for text */
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+
+  .pulse {
+    animation: pulse 0.5s ease-in-out;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts background -->
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- Loading Screen -->
+<div id="loader">
+  <div class="heartbeat">💕</div>
+  <div class="loader-text">Ek second my love… <br>Cute surprise aa raha hai 🥹💗</div>
+</div>
+
+<!-- Confetti celebration -->
+<div class="celebration" id="celebration"></div>
+
+<!-- Main Card -->
+<div class="card" id="mainCard">
+  <h1 id="question">
+    Hey… 🥹<br>
+    Will you be my Valentine<br><span class="name">Palak</span>? 💗
+  </h1>
+
+  <div class="buttons">
+    <button id="yes">
+      <i class="fas fa-heart"></i> YES 💕
+    </button>
+    
+    <div class="no-button-container">
+      <button id="no">
+        <i class="fas fa-smile"></i> NO 🙂
+      </button>
+      <div id="no-text">Aww… please naa 💕</div>
+    </div>
+  </div>
+
+  <div id="hug">
+    <h2>Aww my cutie 🥹💖</h2>
+    <img src="images/zGo63YO.gif" alt="cute hug">
+  </div>
+</div>
+
+<script>
+  const loader = document.getElementById("loader");
+  const mainCard = document.getElementById("mainCard");
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const noText = document.getElementById("no-text");
+  const question = document.getElementById("question");
+  const hug = document.getElementById("hug");
+  const buttons = document.querySelector(".buttons");
+  const heartsBg = document.getElementById("heartsBg");
+  const celebration = document.getElementById("celebration");
+
+  // Create floating hearts background
+  function createHearts() {
+    const heartCount = window.innerWidth < 768 ? 15 : 30;
+    
+    for (let i = 0; i < heartCount; i++) {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤";
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.fontSize = `${Math.random() * 20 + 15}px`;
+      heart.style.animationDuration = `${Math.random() * 10 + 15}s`;
+      heart.style.animationDelay = `${Math.random() * 5}s`;
+      heartsBg.appendChild(heart);
+    }
+  }
+
+  // Create confetti celebration
+  function createConfetti() {
+    celebration.style.display = "block";
+    const confettiCount = window.innerWidth < 768 ? 50 : 100;
+    
+    for (let i = 0; i < confettiCount; i++) {
+      const confetti = document.createElement("div");
+      confetti.classList.add("confetti");
+      confetti.style.left = `${Math.random() * 100}%`;
+      confetti.style.width = `${Math.random() * 10 + 8}px`;
+      confetti.style.height = `${Math.random() * 10 + 8}px`;
+      confetti.style.animationDuration = `${Math.random() * 3 + 2}s`;
+      confetti.style.animationDelay = `${Math.random() * 2}s`;
+      celebration.appendChild(confetti);
+    }
+  }
+
+  // LOADER HIDE
+  setTimeout(() => {
+    loader.style.opacity = "0";
+    setTimeout(() => {
+      loader.style.display = "none";
+      mainCard.style.display = "block";
+      createHearts();
+    }, 1000);
+  }, 2500);
+
+  const hoverTexts = [
+    "Aww… don't say no 💕",
+    "Please baby 🥹",
+    "Ek baar socho na 🤍",
+    "Dil se bolo 💖",
+    "Main wait karunga 😌",
+    "My heart will break 💔",
+    "For me? Please? 🥺",
+    "I'll make it special 🌹",
+    "You mean everything to me 💝",
+    "Say yes, my love 💘",
+    "Mere liye please? 🥺",
+    "Tumhare bina mera dil toot jayega 💔",
+    "Ek chance toh banta hai na? 😊",
+    "Maine itna socha hai iske liye 💭",
+    "Tum meri ho, main tumhara 😘"
+  ];
+
+  let clickCount = 0;
+  let moving = false;
+  let moveInterval;
+  let currentTextIndex = 0;
+
+  // Function to create a sad heart animation
+  function createSadHeart(x, y) {
+    const sadHeart = document.createElement("div");
+    sadHeart.classList.add("sad-heart");
+    sadHeart.innerHTML = "💔";
+    sadHeart.style.left = `${x}px`;
+    sadHeart.style.top = `${y}px`;
+    sadHeart.style.fontSize = `${Math.random() * 20 + 20}px`;
+    document.body.appendChild(sadHeart);
+    
+    // Remove after animation
+    setTimeout(() => {
+      sadHeart.remove();
+    }, 2000);
+  }
+
+  // Function to show pleading text
+  function showPleadingText() {
+    noText.innerHTML = hoverTexts[currentTextIndex];
+    noText.style.display = "block";
+    noText.classList.add("pulse");
+    
+    // Remove pulse class after animation
+    setTimeout(() => {
+      noText.classList.remove("pulse");
+    }, 500);
+    
+    // Cycle to next text
+    currentTextIndex = (currentTextIndex + 1) % hoverTexts.length;
+  }
+
+  // Function to move button randomly (more aggressive)
+  function moveNoButton() {
+    if (!moving) return;
+    
+    const maxX = window.innerWidth < 768 ? 120 : 150;
+    const maxY = window.innerWidth < 768 ? 80 : 100;
+    
+    const x = Math.random() * maxX * 2 - maxX;
+    const y = Math.random() * maxY * 2 - maxY;
+
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    
+    // Make button smaller with each move
+    const scale = Math.max(0.7, 1 - (clickCount * 0.05));
+    noBtn.style.transform += ` scale(${scale})`;
+  }
+
+  // Function to shake the button
+  function shakeButton() {
+    noBtn.style.animation = "none";
+    setTimeout(() => {
+      noBtn.style.animation = "shake 0.5s ease-in-out";
+    }, 10);
+  }
+
+  // Start movement when mouse is near the button
+  function startMoving() {
+    if (moving) return;
+    
+    moving = true;
+    showPleadingText();
+    clickCount++;
+    
+    // Make button harder to click by moving faster
+    const speed = Math.max(100, 300 - (clickCount * 30));
+    
+    moveInterval = setInterval(moveNoButton, speed);
+    
+    // Create sad hearts
+    const rect = noBtn.getBoundingClientRect();
+    createSadHeart(rect.left + rect.width/2, rect.top + rect.height/2);
+  }
+
+  // Stop movement
+  function stopMoving() {
+    moving = false;
+    clearInterval(moveInterval);
+    
+    // Slowly return to original position
+    setTimeout(() => {
+      if (!moving) {
+        noBtn.style.transform = "translate(0, 0) scale(1)";
+        noBtn.style.transition = "transform 0.5s ease";
+        
+        setTimeout(() => {
+          noBtn.style.transition = "all 0.3s ease";
+        }, 500);
+      }
+    }, 100);
+  }
+
+  // Hide text after delay
+  function hideTextAfterDelay() {
+    setTimeout(() => {
+      if (!moving) {
+        noText.style.display = "none";
+      }
+    }, 1500);
+  }
+
+  // Desktop events
+  noBtn.addEventListener("mouseenter", startMoving);
+  noBtn.addEventListener("mouseleave", () => {
+    stopMoving();
+    hideTextAfterDelay();
+  });
+
+  // Mobile events - more responsive
+  noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    startMoving();
+  });
+
+  noBtn.addEventListener("touchend", (e) => {
+    e.preventDefault();
+    stopMoving();
+    hideTextAfterDelay();
+  });
+
+  // Also trigger on click (for desktop)
+  noBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    startMoving();
+    
+    // Show text for longer on click
+    setTimeout(() => {
+      if (!moving) {
+        noText.style.display = "none";
+      }
+    }, 2000);
+  });
+
+  // Make YES button grow when NO is clicked
+  noBtn.addEventListener("mousedown", () => {
+    yesBtn.style.transform = "scale(1.1)";
+    yesBtn.style.transition = "transform 0.2s";
+  });
+
+  noBtn.addEventListener("mouseup", () => {
+    yesBtn.style.transform = "scale(1)";
+  });
+
+  // Yes button click
+  yesBtn.addEventListener("click", () => {
+    question.innerHTML = "I knew it my love! 🥹💗<br>You've made me the happiest person!";
+    buttons.style.display = "none";
+    hug.style.display = "block";
+    createConfetti();
+    
+    // Add a romantic message after a delay
+    setTimeout(() => {
+      const romanticMsg = document.createElement("p");
+      romanticMsg.innerHTML = "I promise to make this Valentine's Day the most special one for us! 💝<br>I love you more than words can say!";
+      romanticMsg.style.cssText = "margin-top: 20px; font-size: 18px; color: #ff4f91; font-weight: 600;";
+      hug.appendChild(romanticMsg);
+    }, 2000);
+  });
+
+  // Add shake animation
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+      20%, 40%, 60%, 80% { transform: translateX(5px); }
+    }
+  `;
+  document.head.appendChild(style);
+
+  // Handle window resize
+  window.addEventListener('resize', function() {
+    // Clear existing hearts
+    heartsBg.innerHTML = '';
+    // Create new hearts for the new screen size
+    createHearts();
+  });
+</script>
+
+</body>
+</html>
